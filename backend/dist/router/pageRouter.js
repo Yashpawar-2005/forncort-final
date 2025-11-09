@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const pageController_1 = require("../controllers/pageController");
+const pageRouter = (0, express_1.Router)();
+pageRouter.post("/:projectId/create", authMiddleware_1.authenticate, pageController_1.createPage);
+pageRouter.get("/:pageId", authMiddleware_1.authenticate, pageController_1.getPageById);
+pageRouter.get("/version/:versionId", authMiddleware_1.authenticate, pageController_1.getPageVersionById);
+pageRouter.post("/compare-versions", authMiddleware_1.authenticate, pageController_1.comparePageVersions);
+pageRouter.post("/:projectId/:pageId/auto-version", authMiddleware_1.authenticate, pageController_1.createAutoPageVersion);
+pageRouter.post("/:pageId/mention", authMiddleware_1.authenticate, pageController_1.notifyMention);
+pageRouter.patch("/:pageId", authMiddleware_1.authenticate, pageController_1.updatePage);
+exports.default = pageRouter;

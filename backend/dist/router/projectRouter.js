@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const projectController_1 = require("../controllers/projectController");
+const projectRouter = (0, express_1.Router)();
+projectRouter.get("/", authMiddleware_1.authenticate, projectController_1.getAllProjects);
+projectRouter.get("/owned-for-creation", authMiddleware_1.authenticate, projectController_1.getOwnedProjectsForCreation);
+projectRouter.get("/specific/:projectId", authMiddleware_1.authenticate, projectController_1.getProjectById);
+projectRouter.post("/create", authMiddleware_1.authenticate, projectController_1.createProject);
+projectRouter.post("/:projectId/members", authMiddleware_1.authenticate, projectController_1.addUserToProject);
+projectRouter.delete("/:projectId/members/:memberId", authMiddleware_1.authenticate, projectController_1.removeUserFromProject);
+projectRouter.get("/users/search", authMiddleware_1.authenticate, projectController_1.searchUsers);
+projectRouter.get("/:projectId/logs", authMiddleware_1.authenticate, projectController_1.getProjectLogs);
+exports.default = projectRouter;

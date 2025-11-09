@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const kanbanController_1 = require("../controllers/kanbanController");
+const kanbanRouter = (0, express_1.Router)();
+kanbanRouter.get("/:kanbanId", authMiddleware_1.authenticate, kanbanController_1.getKanbanWithCards);
+kanbanRouter.get("/:kanbanId/permissions", authMiddleware_1.authenticate, kanbanController_1.getUserPermissions);
+kanbanRouter.get("/:kanbanId/members", authMiddleware_1.authenticate, kanbanController_1.getProjectMembers);
+kanbanRouter.get("/:kanbanId/pages", authMiddleware_1.authenticate, kanbanController_1.getProjectPages);
+kanbanRouter.get("/project/:projectId", authMiddleware_1.authenticate, kanbanController_1.getKanbanByProjectId);
+kanbanRouter.post("/create", authMiddleware_1.authenticate, kanbanController_1.create_kanban);
+kanbanRouter.post("/:kanbanId/cards", authMiddleware_1.authenticate, kanbanController_1.createCard);
+kanbanRouter.patch("/cards/:cardId/column", authMiddleware_1.authenticate, kanbanController_1.updateCardColumn);
+kanbanRouter.patch("/cards/:cardId", authMiddleware_1.authenticate, kanbanController_1.updateCard);
+exports.default = kanbanRouter;

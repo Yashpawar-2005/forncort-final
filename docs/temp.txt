@@ -1,0 +1,5 @@
+
+
+o Component architecture diagram
+o Explanation of editor structure and collaboration logic
+o Known limitations and future improvements
